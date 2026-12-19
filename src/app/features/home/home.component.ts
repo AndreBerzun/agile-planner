@@ -7,6 +7,7 @@ import { StorageComponent } from './storage/storage.component';
 import { BacklogComponent } from './backlog/backlog.component';
 import { ProjectTabsComponent } from './project-tabs/project-tabs.component';
 import { ProjectSettingsComponent } from './project-settings/project-settings.component';
+import { LegacyProjectsComponent } from './legacy-projects/legacy-projects.component';
 
 @Component({
   selector: 'app-home',
@@ -17,7 +18,8 @@ import { ProjectSettingsComponent } from './project-settings/project-settings.co
     HeaderComponent,
     StorageComponent,
     ProjectTabsComponent,
-    ProjectSettingsComponent
+    ProjectSettingsComponent,
+    LegacyProjectsComponent
   ],
   templateUrl: './home.component.html',
   standalone: true

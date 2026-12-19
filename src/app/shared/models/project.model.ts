@@ -1,6 +1,5 @@
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { createSprintForm, Sprint, SprintFormModel, sprintFromForm } from './sprint.model';
-import { v4 as uuidv4 } from 'uuid';
 
 export type Project = {
   id: string;
@@ -18,17 +17,6 @@ export type ProjectFormModel = {
   currentSprint: FormGroup<SprintFormModel>;
   backlog: FormControl<string | null>;
   sprints: FormArray<FormGroup<SprintFormModel>>;
-}
-
-export function newProject(name: string): Project {
-  return {
-    id: uuidv4(),
-    name,
-    startingVelocity: 0,
-    currentSprint: {id: uuidv4()},
-    backlog: '',
-    sprints: []
-  };
 }
 
 export function createProjectForm(fb: FormBuilder, project: Project): FormGroup<ProjectFormModel> {

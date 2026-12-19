@@ -7,7 +7,19 @@
     <app-project-tabs></app-project-tabs>
   </section>
 
-  @for (projectId of [state.activeProjectId]; track projectId) {
+  @if (state.legacyProjects.length > 0) {
+    <section>
+      <app-legacy-projects></app-legacy-projects>
+    </section>
+  }
+
+  @if (state.projects.length === 0) {
+    <section>
+      <p style="text-align: center">NO VAULT LINKED. PICK ONE WITH +</p>
+    </section>
+  }
+
+  @for (projectId of state.projects.length > 0 ? [state.activeProjectId] : []; track projectId) {
     <section>
       <app-project-settings></app-project-settings>
     </section>

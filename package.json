@@ -1,11 +1,12 @@
 {
   "name": "agile-planner",
-  "version": "2.3.0",
+  "version": "3.0.0",
   "private": false,
   "author": {
     "name": "André Berzun | Lianto Engineering",
     "email": "info@lianto.ch"
   },
+  "homepage": "https://github.com/AndreBerzun/agile-planner",
   "main": "electron.js",
   "scripts": {
     "ng": "ng",
@@ -25,6 +26,8 @@
     },
     "files": [
       "electron.js",
+      "preload.js",
+      "vault-files.js",
       "dist/agile-planner/browser/**/*"
     ],
     "linux": {
