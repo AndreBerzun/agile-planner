@@ -2,16 +2,16 @@ const fs = require('fs/promises');
 const {watch} = require('fs');
 const path = require('path');
 
-const plannerFolder = 'Planner';
+const agileFolder = 'Agile';
 const sprintsFolder = 'Sprints';
 const plannerFiles = ['Backlog.md', 'Current Sprint.md'];
 const changeDelay = 200;
 
 function plannerPath(vault, relativePath = '') {
-  const root = path.resolve(vault, plannerFolder);
+  const root = path.resolve(vault, agileFolder);
   const target = path.resolve(root, relativePath);
   if (target !== root && !target.startsWith(root + path.sep)) {
-    throw new Error(`${relativePath} lies outside the planner folder`);
+    throw new Error(`${relativePath} lies outside the Agile folder`);
   }
   return target;
 }
