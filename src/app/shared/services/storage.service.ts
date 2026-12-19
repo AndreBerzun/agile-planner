@@ -10,10 +10,7 @@ import { v4 as uuidv4 } from 'uuid';
 export class StorageService {
   private readonly STORAGE_KEY = 'agile_planner_state';
   private readonly LEGACY_PROJECT_NAME = 'Project';
-
-  saveState(state: AppState): void {
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(state));
-  }
+  private readonly LEGACY_PROJECT_ID = 'legacy-project';
 
   loadState(): AppState | null {
     const data = localStorage.getItem(this.STORAGE_KEY);
@@ -34,27 +31,19 @@ export class StorageService {
     return projects.length > 0 ? {activeProjectId, projects} : null;
   }
 
-  exportProject(project: Project): string {
-    return JSON.stringify(project, null, 2);
-  }
-
-  importProject(jsonData: string, fallbackName: string): Project {
-    try {
-      const parsed = JSON.parse(jsonData);
-      const project = Array.isArray(parsed.backlogs) || typeof parsed.storyAttic === 'string'
-        ? this.projectFromLegacyState(parsed, fallbackName)
-        : this.reviveProject({...parsed, name: parsed.name || fallbackName});
-      return {...project, id: uuidv4()};
-    } catch (error) {
-      console.error('Failed to import data:', error);
-      throw new Error('Invalid data format');
+  removeProject(id: string): void {
+    const remaining = (this.loadState()?.projects ?? []).filter(project => project.id !== id);
+    if (remaining.length === 0) {
+      localStorage.removeItem(this.STORAGE_KEY);
+      return;
     }
+    localStorage.setItem(this.STORAGE_KEY, JSON.stringify({activeProjectId: remaining[0].id, projects: remaining}));
   }
 
   private projectFromLegacyState(state: any, name: string): Project {
     const backlogTexts = [...(state.backlogs ?? []).map((backlog: any) => backlog.rawInput), state.storyAttic];
     return this.reviveProject({
-      id: uuidv4(),
+      id: this.LEGACY_PROJECT_ID,
       name,
       currentSprint: state.currentSprint,
       backlog: backlogTexts.filter(text => !!text?.trim()).join('\n\n'),

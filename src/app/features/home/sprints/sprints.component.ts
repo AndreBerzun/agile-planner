@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { StateService } from '../../../shared/services/state.service';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList } from '@angular/cdk/drag-drop';
 import { AgileService } from '../../../shared/services/agile.service';
 import { map, Observable, startWith } from 'rxjs';
 import { RetroCardModule } from '../../../shared/ui/retro-card';
@@ -15,9 +14,6 @@ import { SprintFormModel } from '../../../shared/models/sprint.model';
   selector: 'app-sprints',
   imports: [
     FormsModule,
-    CdkDragHandle,
-    CdkDrag,
-    CdkDropList,
     ReactiveFormsModule,
     RetroCardModule,
     RetroDatepickerComponent,
@@ -41,9 +37,5 @@ export class SprintsComponent {
 
   sprintPoints(sprint: FormGroup<SprintFormModel>): number {
     return Math.round(this.agile.parseStoryPoints(sprint.value.rawInput ?? '') * 100) / 100;
-  }
-
-  onSprintDrop(event: CdkDragDrop<any[]>): void {
-    this.state.sortSprints(event.previousIndex, event.currentIndex);
   }
 }

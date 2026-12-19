@@ -3,7 +3,11 @@
 <retro-card>
   <label class="d-flex align-items-center">
     <b>NAME:</b>
-    <input class="flex-grow-1" placeholder="project_name" [formControl]="state.form.controls.name">
+    <span class="flex-grow-1 white">{{ state.form.controls.name.value }}</span>
+  </label>
+  <label class="d-flex align-items-center">
+    <b>VAULT:</b>
+    <span class="flex-grow-1 white">{{ state.form.controls.id.value }}</span>
   </label>
   <label class="d-flex align-items-center">
     <b>START_VLCTY:</b>

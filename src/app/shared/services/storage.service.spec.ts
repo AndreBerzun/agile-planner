@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { StorageService } from './storage.service';
-import { newProject } from '../models/project.model';
 
 describe('StorageService', () => {
   let service: StorageService;
@@ -35,31 +34,22 @@ describe('StorageService', () => {
     expect(state.projects[0].sprints[0].startDate).toEqual(new Date('2026-09-20T22:00:00.000Z'));
   });
 
-  it('should round-trip saved projects', () => {
-    const project = {...newProject('FisKarl'), startingVelocity: 6};
-    service.saveState({activeProjectId: project.id, projects: [project]});
+  it('should drop a moved project and keep the others', () => {
+    localStorage.setItem('agile_planner_state', JSON.stringify({
+      activeProjectId: 'a',
+      projects: [{id: 'a', name: 'A', sprints: []}, {id: 'b', name: 'B', sprints: []}]
+    }));
 
-    expect(service.loadState()).toEqual({activeProjectId: project.id, projects: [project]});
+    service.removeProject('a');
+
+    expect(service.loadState()!.projects.map(project => project.name)).toEqual(['B']);
   });
 
-  it('should import a legacy export named after its file', () => {
-    const project = service.importProject(JSON.stringify(legacyState), 'pet-fellows-revival-complete');
+  it('should forget local storage once the last project moved', () => {
+    localStorage.setItem('agile_planner_state', JSON.stringify(legacyState));
 
-    expect(project.name).toBe('pet-fellows-revival-complete');
-    expect(project.sprints.length).toBe(1);
-    expect(project.startingVelocity).toBe(0);
-  });
+    service.removeProject(service.loadState()!.projects[0].id);
 
-  it('should import an exported project under a new id', () => {
-    const project = {...newProject('FisKarl'), startingVelocity: 6};
-
-    const imported = service.importProject(service.exportProject(project), 'file-name');
-
-    expect(imported).toEqual({...project, id: imported.id});
-    expect(imported.id).not.toBe(project.id);
-  });
-
-  it('should reject invalid data', () => {
-    expect(() => service.importProject('not json', 'x')).toThrow('Invalid data format');
+    expect(service.loadState()).toBeNull();
   });
 });

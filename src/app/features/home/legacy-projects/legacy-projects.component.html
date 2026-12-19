@@ -1,0 +1,10 @@
+<h2><span>## UNMOVED PROJECTS || ACP-005</span></h2>
+
+<retro-card>
+  @for (project of state.legacyProjects; track project.id) {
+    <div class="d-flex align-items-center">
+      <b class="flex-grow-1">{{ project.name || 'Unnamed' }}</b>
+      <button type="button" class="retro" (click)="moveToVault(project)">Move_to_vault</button>
+    </div>
+  }
+</retro-card>
