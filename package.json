@@ -6,6 +6,7 @@
     "name": "André Berzun | Lianto Engineering",
     "email": "info@lianto.ch"
   },
+  "homepage": "https://github.com/AndreBerzun/agile-planner",
   "main": "electron.js",
   "scripts": {
     "ng": "ng",
